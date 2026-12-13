@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS places (
+  id BIGSERIAL PRIMARY KEY,
+  owner_id TEXT NOT NULL DEFAULT 'owner',
+  name TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'landmark',
+  address TEXT NOT NULL,
+  latitude DOUBLE PRECISION,
+  longitude DOUBLE PRECISION,
+  is_default_origin BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE(owner_id, name)
+);
+
+CREATE TABLE IF NOT EXISTS favourite_routes (
+  id BIGSERIAL PRIMARY KEY,
+  owner_id TEXT NOT NULL DEFAULT 'owner',
+  name TEXT NOT NULL,
+  from_place_id BIGINT NOT NULL REFERENCES places(id) ON DELETE CASCADE,
+  to_place_id BIGINT NOT NULL REFERENCES places(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

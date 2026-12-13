@@ -1,0 +1,72 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "my bus assistant",
+      "intents": [
+        {
+          "name": "SavePlaceIntent",
+          "slots": [
+            {
+              "name": "placeName",
+              "type": "AMAZON.SearchQuery"
+            },
+            {
+              "name": "address",
+              "type": "AMAZON.SearchQuery"
+            },
+            {
+              "name": "category",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "save a place called {placeName} at {address}",
+            "remember {placeName} at {address}",
+            "add {placeName} with address {address}"
+          ]
+        },
+        {
+          "name": "ListPlacesIntent",
+          "slots": [],
+          "samples": [
+            "list my places",
+            "what places have I saved",
+            "read my saved locations"
+          ]
+        },
+        {
+          "name": "NextBusIntent",
+          "slots": [
+            {
+              "name": "fromPlace",
+              "type": "AMAZON.SearchQuery"
+            },
+            {
+              "name": "toPlace",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "when is the next bus to {toPlace}",
+            "next bus from {fromPlace} to {toPlace}",
+            "how do I get to {toPlace}",
+            "bus from {fromPlace} to {toPlace}"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        }
+      ],
+      "types": []
+    }
+  }
+}
